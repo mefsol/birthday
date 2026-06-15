@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>С Днём Рождения, Эмилия! 🍪</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="27" viewBox="0 0 24 27"><polygon points="12,2 15,9 23,10 17,15 19,23 12,19 5,23 7,15 1,10 9,9" fill="%23D2A679" stroke="%238B5A2B" stroke-width="1"/><circle cx="12" cy="12" r="1.5" fill="%23442211"/></svg>') 12 5, auto;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #fef9f0;
+            overflow-x: hidden;
+            position: relative;
+            font-family: 'Quicksand', 'Segoe UI', system-ui, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Анимированное перламутровое переливание фона */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(125deg, 
+                rgba(255,245,235,0.9) 0%, 
+                rgba(230,245,255,0.8) 30%, 
+                rgba(255,235,250,0.9) 60%,
+                rgba(240,255,240,0.8) 100%);
+            background-size: 300% 300%;
+            animation: pearlShimmer 12s ease infinite;
+            z-index: -2;
+        }
+
+        @keyframes pearlShimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Дополнительные плавающие блики */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 40%, rgba(255,255,210,0.2) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: -1;
+            animation: glowMove 8s infinite alternate;
+        }
+
+        @keyframes glowMove {
+            0% { opacity: 0.3; transform: translateX(-5%); }
+            100% { opacity: 0.8; transform: translateX(5%); }
+        }
+
+        /* Персонаж Shadow Milk Cookie в углу */
+        .shadow-milk {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            font-size: 70px;
+            filter: drop-shadow(0 8px 12px rgba(0,0,0,0.2));
+            animation: cookieBounce 2.2s infinite ease-in-out;
+            cursor: pointer;
+            z-index: 100;
+            transition: transform 0.2s;
+        }
+        .shadow-milk:hover {
+            transform: scale(1.05);
+        }
+        @keyframes cookieBounce {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+
+        /* Главный контейнер */
+        .stage {
+            width: 100%;
+            max-width: 850px;
+            background: rgba(255, 250, 240, 0.5);
+            backdrop-filter: blur(3px);
+            border-radius: 80px;
+            padding: 25px 20px 35px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1), inset 0 1px 2px white;
+            text-align: center;
+            border: 1px solid rgba(255,255,200,0.7);
+            transition: all 0.4s;
+        }
+
+        .screen {
+            transition: opacity 0.5s ease;
+        }
+        .hidden {
+            display: none;
+        }
+
+        /* Экран с паролем (замок) */
+        .lock-icon {
+            font-size: 70px;
+            filter: drop-shadow(0 0 6px #ffb284);
+            margin-bottom: 10px;
+        }
+        h2 {
+            font-size: 2rem;
+            color: #7c5e3a;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        .password-input {
+            background: white;
+            border: 2px solid #f3cba5;
+            padding: 14px 20px;
+            width: 70%;
+            font-size: 1.3rem;
+            text-align: center;
+            border-radius: 60px;
+            outline: none;
+            font-family: monospace;
+            font-weight: bold;
+            color: #543a20;
+            margin-bottom: 20px;
+        }
+        .enter-btn {
+            background: #f7bc6c;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1.2rem;
+            border-radius: 40px;
+            font-weight: bold;
+            color: #3e2a1a;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 0 4px 0 #b45f2b;
+        }
+        .enter-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #b45f2b;
+        }
+        .error-msg {
+            color: #d4723a;
+            margin-top: 15px;
+        }
+
+        /* ТОРТ - круглый, 22 свечи */
+        .cake-wrapper {
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+        }
+        .round-cake {
+            background: radial-gradient(ellipse at 30% 30%, #fff0e0, #f7d9b5);
+            width: 320px;
+            height: 140px;
+            border-radius: 50%;
+            box-shadow: 0 15px 0 #e0b384, 0 25px 20px rgba(0,0,0,0.2);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            padding-top: 20px;
+        }
+        .candles-area {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            position: absolute;
+            top: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+        }
+        .candle {
+            font-size: 2rem;
+            display: inline-block;
+            cursor: pointer;
+            transition: all 0.1s;
+            filter: drop-shadow(0 0 2px orange);
+            animation: flicker 0.9s infinite alternate;
+        }
+        @keyframes flicker {
+            0% { text-shadow: 0 0 1px #ff8c00; opacity: 0.9; transform: scale(1);}
+            100% { text-shadow: 0 0 6px #ff5500; opacity: 1; transform: scale(1.02);}
+        }
+        .candle.blown {
+            animation: none;
+            filter: grayscale(0.4) brightness(1.2);
+            opacity: 0.6;
+            transform: scale(0.9);
+            cursor: default;
+        }
+        .cake-deco {
+            font-size: 2.4rem;
+            text-align: center;
+            margin-top: 30px;
+        }
+        .hint {
+            background: #ffffffee;
+            border-radius: 40px;
+            padding: 8px 15px;
+            display: inline-block;
+            margin: 15px auto;
+            font-size: 0.9rem;
+            color: #906e42;
+        }
+        textarea {
+            width: 85%;
+            padding: 12px;
+            border-radius: 50px;
+            border: 1px solid #ffcf9a;
+            background: white;
+            font-size: 1rem;
+            text-align: center;
+            resize: vertical;
+            font-family: inherit;
+        }
+        .wish-btn {
+            background: #c29467;
+            border: none;
+            padding: 10px 26px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        /* Вспышка */
+        .flash-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.15s;
+        }
+        .flash-active {
+            opacity: 0.9;
+        }
+
+        /* Финальное поздравление */
+        .final-card {
+            background: rgba(255, 248, 235, 0.95);
+            border-radius: 65px;
+            padding: 30px 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        .final-card h1 {
+            font-size: 2.5rem;
+            color: #ab7b54;
+        }
+        .heart-bounce {
+            animation: heartBeat 1s infinite;
+            font-size: 2.8rem;
+        }
+        @keyframes heartBeat {
+            0% { transform: scale(1);}
+            50% { transform: scale(1.1);}
+        }
+
+        /* кнопка музыки */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 6px 14px;
+            cursor: pointer;
+            z-index: 200;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="shadow-milk" title="Shadow Milk Cookie 🍪">🥛🍪✨</div>
+
+<div class="stage">
+    <!-- ЭКРАН 1: ПАРОЛЬ (дата знакомства) -->
+    <div id="screenLock" class="screen">
+        <div class="lock-icon">🔐🍪</div>
+        <h2>✨ Введи секретную дату ✨</h2>
+        <input type="password" id="passwordInput" class="password-input" placeholder="ДДММ" inputmode="numeric">
+        <button class="enter-btn" id="unlockBtn">Открыть</button>
+        <div id="errorMsg" class="error-msg"></div>
+        <p style="margin-top: 25px; font-size:0.8rem;">*наша дата знакомства*</p>
+    </div>
+
+    <!-- ЭКРАН 2: ТОРТ + 22 СВЕЧИ + ЖЕЛАНИЕ -->
+    <div id="screenCake" class="screen hidden">
+        <h2>🎂 Эмилия, задуй все свечи! 🎂</h2>
+        <div class="cake-wrapper">
+            <div class="round-cake">
+                <div class="candles-area" id="candlesContainer"></div>
+                <div class="cake-deco">🎀✨🍰✨🎀</div>
+            </div>
+        </div>
+        <div class="hint">✨ Нажми на каждую свечку 1 раз, чтобы задуть ✨</div>
+        <div id="blowInfo" style="margin: 10px; font-weight: bold; color: #aa7a4a;"></div>
+        <div id="wishBlock" class="hidden">
+            <textarea id="wishInput" rows="2" placeholder="Напиши своё желание, Эмилия..."></textarea><br>
+            <button class="wish-btn" id="sendWishBtn">💫 Отправить желание 💫</button>
+        </div>
+    </div>
+
+    <!-- ЭКРАН 3: ФИНАЛ -->
+    <div id="screenFinal" class="screen hidden">
+        <div class="final-card">
+            <div class="heart-bounce">💖🥛🍪💖</div>
+            <h1>С Днём Рождения, Эмилия!</h1>
+            <p>Ты — как Shadow Milk Cookie: нежная, загадочная и неповторимая.<br>
+            Спасибо за каждую секунду рядом. Пусть твоё желание исполнится! ❄️✨</p>
+            <p style="font-size:1.8rem; margin-top:20px;">🎉🍰🎈</p>
+        </div>
+    </div>
+</div>
+
+<button class="music-control" id="musicToggleBtn">🔇 Музыка выкл</button>
+<div id="flashOverlay" class="flash-overlay"></div>
+
+<script>
+    // ======================= НАСТРОЙКИ =======================
+    const PASSWORD = "1205";   // ⚠️ ЗАМЕНИТЕ НА ВАШУ ДАТУ ЗНАКОМСТВА (ДДММ)
+
+    // --- МУЗЫКА: файл лежит в той же папке, переименуйте его в cats_in_the_cold.mp3 ---
+    const music = new Audio("cats_in_the_cold.mp3");
+    music.loop = true;       // зацикливаем
+    music.volume = 0.2;      // тихо, фоново
+
+    let musicEnabled = false;
+
+    const toggleBtn = document.getElementById("musicToggleBtn");
+    function startMusic() {
+        if (!musicEnabled) {
+            music.play().then(() => {
+                musicEnabled = true;
+                toggleBtn.innerHTML = "🎵 Музыка играет";
+            }).catch(e => {
+                console.log("Автовоспроизведение заблокировано, нажмите кнопку");
+                toggleBtn.innerHTML = "🔈 Нажми для музыки";
+            });
+        } else {
+            music.pause();
+            musicEnabled = false;
+            toggleBtn.innerHTML = "🔇 Музыка выкл";
+        }
+    }
+
+    toggleBtn.addEventListener("click", startMusic);
+
+    function gentleMusic() {
+        if (!musicEnabled) {
+            music.play().then(() => {
+                musicEnabled = true;
+                toggleBtn.innerHTML = "🎵 Музыка играет";
+            }).catch(() => {});
+        }
+    }
+
+    // --- Логика свечей (22 шт, задувание по 1 клику) ---
+    const totalCandles = 22;
+    let blownState = new Array(totalCandles).fill(false);
+    let allBlownFlag = false;
+    let wishRevealed = false;
+
+    const candlesContainer = document.getElementById("candlesContainer");
+    const blowInfo = document.getElementById("blowInfo");
+    const wishBlock = document.getElementById("wishBlock");
+    const screenLockDiv = document.getElementById("screenLock");
+    const screenCakeDiv = document.getElementById("screenCake");
+    const screenFinalDiv = document.getElementById("screenFinal");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const passwordInput = document.getElementById("passwordInput");
+    const errorMsgSpan = document.getElementById("errorMsg");
+    const sendWishBtn = document.getElementById("sendWishBtn");
+    const wishInput = document.getElementById("wishInput");
+    const flashOverlay = document.getElementById("flashOverlay");
+
+    function createCandles() {
+        candlesContainer.innerHTML = "";
+        for (let i = 0; i < totalCandles; i++) {
+            const candle = document.createElement("span");
+            candle.className = "candle";
+            candle.textContent = "🕯️";
+            candle.dataset.index = i;
+            candle.addEventListener("click", (e) => {
+                e.stopPropagation();
+                blowCandle(parseInt(candle.dataset.index), candle);
+                gentleMusic();
+            });
+            candlesContainer.appendChild(candle);
+        }
+        updateCounter();
+    }
+
+    function blowCandle(index, candleElement) {
+        if (blownState[index]) return;
+        blownState[index] = true;
+        candleElement.classList.add("blown");
+        candleElement.textContent = "💨";
+        updateCounter();
+
+        const allBlownNow = blownState.every(v => v === true);
+        if (allBlownNow && !allBlownFlag) {
+            allBlownFlag = true;
+            // Вспышка
+            flashOverlay.classList.add("flash-active");
+            setTimeout(() => {
+                flashOverlay.classList.remove("flash-active");
+            }, 300);
+            // Показываем блок желания
+            if (!wishRevealed) {
+                wishRevealed = true;
+                wishBlock.classList.remove("hidden");
+                blowInfo.innerHTML = "✨ Все 22 свечи погасли! Загадывай желание ✨";
+            }
+        }
+    }
+
+    function updateCounter() {
+        const countBlown = blownState.filter(v => v === true).length;
+        blowInfo.innerHTML = `Задуто свечек: ${countBlown} из ${totalCandles}`;
+    }
+
+    function resetCake() {
+        blownState.fill(false);
+        allBlownFlag = false;
+        wishRevealed = false;
+        wishBlock.classList.add("hidden");
+        createCandles();
+    }
+
+    // Проверка пароля
+    unlockBtn.addEventListener("click", () => {
+        gentleMusic();
+        const entered = passwordInput.value.trim();
+        if (entered === PASSWORD) {
+            screenLockDiv.classList.add("hidden");
+            screenCakeDiv.classList.remove("hidden");
+            resetCake();
+            wishInput.value = "";
+        } else {
+            errorMsgSpan.textContent = "❌ Неверный код... Попробуй ещё раз 💔";
+        }
+    });
+
+    // Отправка желания → финал
+    sendWishBtn.addEventListener("click", () => {
+        gentleMusic();
+        if (!allBlownFlag) {
+            blowInfo.innerHTML = "Сначала задуй все свечи! (нажми на каждую) 🕯️";
+            return;
+        }
+        const wish = wishInput.value.trim();
+        if (wish === "") {
+            blowInfo.innerHTML = "Эмилия, напиши своё желание! Оно обязательно сбудется 🌟";
+            return;
+        }
+        console.log("Желание Эмилии: " + wish);
+        screenCakeDiv.classList.add("hidden");
+        screenFinalDiv.classList.remove("hidden");
+    });
+
+    // Первое взаимодействие для музыки
+    document.body.addEventListener("click", gentleMusic, { once: true });
+    passwordInput.addEventListener("focus", gentleMusic);
+</script>
+</body>
+</html>
